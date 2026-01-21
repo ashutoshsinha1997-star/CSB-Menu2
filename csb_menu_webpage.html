@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSB Cafe Menu - IIT Patna</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            padding: 40px;
+        }
+
+        .menu-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .menu-section h2 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #f5576c;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-weight: 500;
+            color: #333;
+            flex: 1;
+        }
+
+        .item-prices {
+            display: flex;
+            gap: 15px;
+            font-weight: 600;
+            color: #f5576c;
+        }
+
+        .price-label {
+            font-size: 0.8em;
+            color: #666;
+            margin-right: 3px;
+        }
+
+        .combo-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .special-item {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .contact-info {
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+
+        .contact-info a {
+            color: #f5576c;
+            text-decoration: none;
+        }
+
+        .add-ons {
+            background: #e8f5e9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .add-ons h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .item-prices {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>☕ CSB CAFE ☕</h1>
+            <p>Franchise Outlet | IIT Patna</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">आये हाए! KIChai</p>
+        </header>
+
+        <div class="menu-grid">
+            <!-- TEA SECTION -->
+            <div class="menu-section">
+                <h2>🍵 CHAI (TEA)</h2>
+                <div class="menu-item">
+                    <span class="item-name">Plain</span>
+                    <div class="item-prices">
+                        <span>₹15</span>
+                        <span>₹30</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Adrak</span>
+                    <div class="item-prices">
+                        <span>₹15</span>
+                        <span>₹30</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Chocolate</span>
+                    <div class="item-prices">
+                        <span>₹15</span>
+                        <span>₹30</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Rose</span>
+                    <div class="item-prices">
+                        <span>₹15</span>
+                        <span>₹30</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Paan</span>
+                    <div class="item-prices">
+                        <span>₹20</span>
+                        <span>₹40</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Elaichi</span>
+                    <div class="item-prices">
+                        <span>₹25</span>
+                        <span>₹50</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Masala</span>
+                    <div class="item-prices">
+                        <span>₹25</span>
+                        <span>₹50</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Lemon</span>
+                    <div class="item-prices">
+                        <span>₹25</span>
+                        <span>₹50</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Lemon Grass</span>
+                    <div class="item-prices">
+                        <span>₹25</span>
+                        <span>₹50</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Kesar</span>
+                    <div class="item-prices">
+                        <span>₹25</span>
+                        <span>₹50</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOT COFFEE -->
+            <div class="menu-section">
+                <h2>☕ HOT COFFEE</h2>
+                <div class="menu-item">
+                    <span class="item-name">Milk</span>
+                    <div class="item-prices">
+                        <span>₹20</span>
+                        <span>₹40</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Hot Coffee</span>
+                    <div class="item-prices">
+                        <span>₹25</span>
+                        <span>₹50</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Strong Coffee</span>
+                    <div class="item-prices">
+                        <span>₹25</span>
+                        <span>₹50</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Chocolate Coffee</span>
+                    <div class="item-prices">
+                        <span>₹30</span>
+                        <span>₹60</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Strong Choco Coffee</span>
+                    <div class="item-prices">
+                        <span>₹30</span>
+                        <span>₹60</span>
+                    </div>
+                </div>
+                
+                <h2 style="margin-top: 25px;">🥛 HOT MILK (300ML)</h2>
+                <div class="menu-item">
+                    <span class="item-name">Hot Plain Milk</span>
+                    <span class="item-prices">₹40</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Hot Masala Milk</span>
+                    <span class="item-prices">₹60</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Hot Chocolate Milk</span>
+                    <span class="item-prices">₹60</span>
+                </div>
+            </div>
+
+            <!-- COLD COFFEE -->
+            <div class="menu-section">
+                <h2>🧊 COLD COFFEE</h2>
+                <p style="color: #666; margin-bottom: 15px; font-size: 0.9em;">70ML | 140ML | 300ML</p>
+                <div class="menu-item">
+                    <span class="item-name">Plain Cold Coffee</span>
+                    <div class="item-prices">
+                        <span>₹55</span>
+                        <span>₹99</span>
+                        <span>₹150</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Choco Cold Coffee</span>
+                    <div class="item-prices">
+                        <span>₹60</span>
+                        <span>₹100</span>
+                        <span>₹160</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Strong Cold Coffee</span>
+                    <div class="item-prices">
+                        <span>₹75</span>
+                        <span>₹109</span>
+                        <span>₹160</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Strong Choco Cold Coffee</span>
+                    <div class="item-prices">
+                        <span>₹80</span>
+                        <span>₹115</span>
+                        <span>₹170</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Cold Coffee with Ice Cream</span>
+                    <div class="item-prices">
+                        <span>₹85</span>
+                        <span>₹130</span>
+                        <span>₹170</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Brownie Cold Coffee</span>
+                    <div class="item-prices">
+                        <span>₹95</span>
+                        <span></span>
+                        <span>₹180</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Caramel Cold Coffee</span>
+                    <div class="item-prices">
+                        <span>₹99</span>
+                        <span></span>
+                        <span>₹219</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">CSB Special Cold Coffee</span>
+                    <div class="item-prices">
+                        <span></span>
+                        <span></span>
+                        <span>₹190</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAGGI -->
+            <div class="menu-section">
+                <h2>🍜 MAGGI</h2>
+                <div class="menu-item">
+                    <span class="item-name">Plain Maggi</span>
+                    <span class="item-prices">₹35</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Double Masala Maggi</span>
+                    <span class="item-prices">₹45</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Schezwan Maggi</span>
+                    <span class="item-prices">₹45</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Corn Cheese Maggi</span>
+                    <span class="item-prices">₹55</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Vegetable Maggi</span>
+                    <span class="item-prices">₹55</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Cheese Maggi</span>
+                    <span class="item-prices">₹60</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Tandoori Maggi</span>
+                    <span class="item-prices">₹65</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Cheese & Butter Maggi</span>
+                    <span class="item-prices">₹70</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Paneer Maggi</span>
+                    <span class="item-prices">₹90</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Fry Maggi</span>
+                    <span class="item-prices">₹90</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">CSB Special Maggi</span>
+                    <span class="item-prices">₹100</span>
+                </div>
+            </div>
+
+            <!-- BURGERS -->
+            <div class="menu-section">
+                <h2>🍔 BURGERS</h2>
+                <div class="menu-item">
+                    <span class="item-name">Bunny Chow</span>
+                    <span class="item-prices">₹90</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Veg Burger</span>
+                    <span class="item-prices">₹100</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Veg Cheese</span>
+                    <span class="item-prices">₹100</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Veg Paneer</span>
+                    <span class="item-prices">₹110</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Veg Salsa</span>
+                    <span class="item-prices">₹110</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Veg Mexican</span>
+                    <span class="item-prices">₹120</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Paneer Streak</span>
+                    <span class="item-prices">₹130</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Veg Cheese Paneer</span>
+                    <span class="item-prices">₹140</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Grilled Veg Mushroom & Cheese</span>
+                    <span class="item-prices">₹150</span>
+                </div>
+            </div>
+
+            <!-- SANDWICHES -->
+            <div class="menu-section">
+                <h2>🥪 SANDWICHES</h2>
+                <div class="menu-item">
+                    <span class="item-name">Corn Masala Sandwich</span>
+                    <span class="item-prices">₹55</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Sev Onion Sandwich</span>
+                    <span class="item-prices">₹70</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Jam Sandwich</span>
+                    <span class="item-prices">₹70</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Bombay Kaccha Sandwich</span>
+                    <span class="item-prices">₹70</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Chilli Chatpata Sandwich</span>
+                    <span class="item-prices">₹70</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Veggie Grill Sandwich</span>
+                    <span class="item-prices">₹80</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Cheese Chutney Sandwich</span>
+                    <span class="item-prices">₹80</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Chocolate Sandwich</span>
+                    <span class="item-prices">₹80</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Corn Mayo Sandwich</span>
+                    <span class="item-prices">₹80</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Paneer Takatak Sandwich</span>
+                    <span class="item-prices">₹80</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Tandoori Sandwich</span>
+                    <span class="item-prices">₹90</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Paneer Bhurji Sandwich</span>
+                    <span class="item-prices">₹90</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Paneer Special Sandwich</span>
+                    <span class="item-prices">₹100</span>
+                </div>
+            </div>
+
+            <!-- PIZZA -->
+            <div class="menu-section">
+                <h2>🍕 PIZZA</h2>
+                <div class="menu-item">
+                    <span class="item-name">Kullhad Pizza</span>
+                    <span class="item-prices">₹99</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Margherita Pizza</span>
+                    <span class="item-prices">₹119</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Onion Pizza</span>
+                    <span class="item-prices">₹129</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Veggie Delight Pizza</span>
+                    <span class="item-prices">₹135</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Sweet Corn Pizza</span>
+                    <span class="item-prices">₹145</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Paneer Wrapped Pizza</span>
+                    <span class="item-prices">₹149</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Extra Cheese Loaded Pizza</span>
+                    <span class="item-prices">₹149</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Mushroom Pizza</span>
+                    <span class="item-prices">₹149</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Paneer Makhni Pizza</span>
+                    <span class="item-prices">₹159</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">CSB Special Pizza</span>
+                    <span class="item-prices">₹175</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Double Burst Overloaded Pizza</span>
+                    <span class="item-prices">₹209</span>
+                </div>
+            </div>
+
+            <!-- PASTA -->
+            <div class="menu-section">
+                <h2>🍝 MACRONI / PASTA</h2>
+                <div class="menu-item">
+                    <span class="item-name">Red Sauce</span>
+                    <span class="item-prices">₹90</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">White Sauce</span>
+                    <span class="item-prices">₹90</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Corn Overloaded</span>
+                    <span class="item-prices">₹100</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Mix Sauce</span>
+                    <span class="item-prices">₹110</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Creamy Mushroom & Paneer</span>
+                    <span class="item-prices">₹120</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Creamy Corn & Mushroom</span>
+                    <span class="item-prices">₹130</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Baked Cheese</span>
+                    <span class="item-prices">₹130</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Mac & Cheese</span>
+                    <span class="item-prices">₹159</span>
+                </div>
+            </div>
+
+            <!-- BITES -->
+            <div class="menu-section">
+                <h2>🍟 BITES</h2>
+                <div class="menu-item">
+                    <span class="item-name">Maska Bun</span>
+                    <span class="item-prices">₹60</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Garlic Bun</span>
+                    <span class="item-prices">₹60</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Plain Garlic Bread</span>
+                    <span class="item-prices">₹80</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">French Fries Half</span>
+                    <span class="item-prices">₹60</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">French Fries Full</span>
+                    <span class="item-prices">₹120</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Garlic Shots Half</span>
+                    <span class="item-prices">₹60</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Garlic Shots Full</span>
+                    <span class="item-prices">₹80</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Peri Peri Fries Half</span>
+                    <span class="item-prices">₹120</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Peri Peri Fries Full</span>
+                    <span class="item-prices">₹190</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Cheese Shots Half</span>
+                    <span class="item-prices">₹210</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Cheese Shots Full</span>
+                    <span class="item-prices">₹210</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Cheese Garlic Bread</span>
+                    <span class="item-prices">₹210</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Cheese Chilli Crostini</span>
+                    <span class="item-prices">₹220</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Loaded Fries</span>
+                    <span class="item-prices">₹230</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Corn Salt & Pepper</span>
+                    <span class="item-prices">₹250</span>
+                </div>
+            </div>
+
+            <!-- HEALTHY FEAST -->
+            <div class="menu-section">
+                <h2>🥗 HEALTHY FEAST</h2>
+                <div class="menu-item">
+                    <span class="item-name">Vada Pav</span>
+                    <span class="item-prices">₹50</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Poha</span>
+                    <span class="item-prices">₹55</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Corn Chaat</span>
+                    <span class="item-prices">₹60</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Lemon Rice</span>
+                    <span class="item-prices">₹60</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Nachos Chaat</span>
+                    <span class="item-prices">₹70</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Dry Fruit Upma</span>
+                    <span class="item-prices">₹80</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Pav Bhaji</span>
+                    <span class="item-prices">₹120</span>
+                </div>
+            </div>
+
+            <!-- TOAST -->
+            <div class="menu-section">
+                <h2>🍞 TOAST</h2>
+                <div class="menu-item">
+                    <span class="item-name">Kadak Bread & Butter Toast</span>
+                    <span class="item-prices">₹40</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Butter & Honey Toast</span>
+                    <span class="item-prices">₹59</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Creamy Buttery Toast</span>
+                    <span class="item-prices">₹89</span>
+                </div>
+            </div>
+
+            <!-- MONSOON DELIGHT -->
+            <div class="menu-section">
+                <h2>🌧️ MONSOON DELIGHT</h2>
+                <p style="color: #666; margin-bottom: 15px; font-size: 0.9em;">(Pakoda with Green Chutney)</p>
+                <div class="menu-item">
+                    <span class="item-name">Onion Pakoda (8 PC)</span>
+                    <span class="item-prices">₹60</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Aloo Bread Pakoda (8 PC)</span>
+                    <span class="item-prices">₹60</span>
+                </div>
+                <div class="menu-item">
+                    <span class="item-name">Mix Veg Pakoda (8 PC)</span>
+                    <span class="item-prices">₹80</span>
+                </div>
+                <div class="menu-
